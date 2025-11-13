@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institution.point.mapper.OrganizationMapper">
+
+    <select id="selectByParentId" resultType="com.institution.point.entity.Organization">
+        SELECT * FROM organization
+        WHERE parent_id = #{parentId} AND status = 1
+        ORDER BY sort_order ASC
+    </select>
+
+    <select id="selectOrgPath" resultType="com.institution.point.entity.Organization">
+        WITH RECURSIVE org_path AS (
+            SELECT * FROM organization WHERE id = #{orgId}
+            UNION ALL
+            SELECT o.* FROM organization o
+            INNER JOIN org_path op ON o.id = op.parent_id
+        )
+        SELECT * FROM org_path ORDER BY level ASC
+    </select>
+
+</mapper>

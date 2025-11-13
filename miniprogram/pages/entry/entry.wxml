@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">积分录入</view>
+    
+    <view class="form-item">
+      <text class="form-label">选择员工</text>
+      <picker mode="selector" range="{{ employees }}" range-key="name" bindchange="onEmployeeChange">
+        <view class="picker">
+          {{ selectedEmployee ? selectedEmployee.name : '请选择员工' }}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">选择规则</text>
+      <picker mode="selector" range="{{ rules }}" range-key="ruleName" bindchange="onRuleChange">
+        <view class="picker">
+          {{ selectedRule ? selectedRule.ruleName : '请选择规则' }}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">备注说明</text>
+      <textarea class="textarea" placeholder="请输入备注说明" value="{{ remark }}" bindinput="onRemarkInput"/>
+    </view>
+
+    <button class="submit-btn" type="primary" bindtap="handleSubmit">提交</button>
+  </view>
+</view>

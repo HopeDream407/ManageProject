@@ -1,0 +1,37 @@
+<view class="container">
+  <!-- 个人积分卡片 -->
+  <view class="score-card">
+    <view class="score-header">
+      <text class="score-label">我的积分</text>
+      <text class="score-value">{{ totalPoint }}</text>
+    </view>
+    <view class="score-info">
+      <view class="info-item">
+        <text class="info-label">排名</text>
+        <text class="info-value">{{ ranking }}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">年度</text>
+        <text class="info-value">{{ year }}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近记录 -->
+  <view class="card">
+    <view class="card-title">最近记录</view>
+    <view class="record-list">
+      <view class="record-item" wx:for="{{ recentRecords }}" wx:key="id">
+        <view class="record-left">
+          <text class="record-name">{{ item.ruleName }}</text>
+          <text class="record-time">{{ item.createTime }}</text>
+        </view>
+        <view class="record-right">
+          <text class="record-point {{ item.pointValue > 0 ? 'positive' : 'negative' }}">
+            {{ item.pointValue > 0 ? '+' : '' }}{{ item.pointValue }}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

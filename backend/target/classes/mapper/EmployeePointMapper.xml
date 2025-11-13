@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.institution.point.mapper.EmployeePointMapper">
+
+    <select id="selectEmployeeRanking" resultType="com.institution.point.vo.RankingVO">
+        SELECT
+            (@row_number:=@row_number+1) AS ranking,
+            ep.employee_id AS targetId,
+            ep.employee_name AS targetName,
+            ep.total_point AS totalPoint,
+            ep.year AS year
+        FROM employee_point ep, (SELECT @row_number:=0) AS t
+        WHERE ep.year = #{year}
+        <if test="orgId != null">
+            AND ep.org_id = #{orgId}
+        </if>
+        ORDER BY ep.total_point DESC
+    </select>
+
+</mapper>
